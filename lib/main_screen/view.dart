@@ -1,3 +1,4 @@
+import 'package:example_auth_firebase/app_failure/app_validator.dart';
 import 'package:example_auth_firebase/main_screen/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -29,13 +30,7 @@ class MainScreen extends StatelessWidget {
                       TextFormField(
                         controller: cubit.emailController,
                         validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "enter your email";
-                          } else if (!value.contains('@') ||
-                              !value.contains('.com')) {
-                            return 'enter valid Email';
-                          }
-                          return null;
+                          return AppValidator().emailValidator(value);
                         },
                         decoration:
                             InputDecoration(hintText: "Enter Your Email"),
